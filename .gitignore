@@ -1,7 +1,31 @@
+# Dependencias y caches (Node.js / Python)
 node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 __pycache__/
 *.pyc
+.venv/
+venv/
+
+# Directorios temporales creados por el pipeline CI/CD
+target-app/
+iac-target/
+
+# Secretos y claves privadas (nunca subir al repositorio)
 .env
 .env.*
-evidencias/
-*.log
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+
+# Sistema operativo e IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Nota: evidencias/ y logs de ejecución CI/CD se mantienen habilitados para
+# poder versionar los resultados exigidos por la rúbrica del PAI-4.
