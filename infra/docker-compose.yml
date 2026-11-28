@@ -1,0 +1,19 @@
+services:
+  mongo:
+    image: mongo:4.4
+    container_name: nodegoat-mongo
+    restart: unless-stopped
+
+  nodegoat:
+    build:
+      context: ../target-app
+      dockerfile: Dockerfile
+    container_name: nodegoat-staging
+    ports:
+      - "4000:4000"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/nodegoat
+      - NODE_ENV=development
+    depends_on:
+      - mongo
+    restart: unless-stopped
