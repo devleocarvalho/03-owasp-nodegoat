@@ -15,18 +15,35 @@ spec:
       labels:
         app: nodegoat
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: nodegoat
-          image: owasp/nodegoat:latest
+          image: owasp/nodegoat:1.0.0
           ports:
             - containerPort: 4000
-          # Desconfiguraciones IaC intencionadas para auditoría Trivy Config
+          # Remediación IaC (Trivy KSV-0014, KSV-0017, KSV-0118)
           securityContext:
-            privileged: true
-            allowPrivilegeEscalation: true
-            readOnlyRootFilesystem: false
-            runAsNonRoot: false
-          resources: {}
+            privileged: false
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
           env:
             - name: MONGODB_URI
-              value: "mongodb://mongo-svc:27017/nodegoat"
+              valueFrom:
+                secretKeyRef:
+                  name: nodegoat-secrets
+                  key: mongodb-uri
