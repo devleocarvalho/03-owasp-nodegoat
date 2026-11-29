@@ -294,6 +294,10 @@ jobs:
             --product "$PRODUCT_NAME" --engagement "$ENGAGEMENT_NAME" \
             --fp-keyword "x-powered-by,cookie-no-httponly,session-token" \
             --fp-reason "Auditoría interna: Staging expuesto tras proxy TLS inverso; cabeceras normalizadas en Ingress."
+          python3 scripts/defectdojo_import.py --action triage \
+            --product "$PRODUCT_NAME" --engagement "$ENGAGEMENT_NAME" \
+            --fp-keyword "plaintext-http-link,asymmetric private key" \
+            --fp-reason "Falso positivo documentado: enlaces http en vistas de tutorial estático y certificado de demostración público de NodeGoat (artifacts/cert), no usados en producción."
           python3 scripts/defectdojo_import.py --action export \
             --product "$PRODUCT_NAME" --engagement "$ENGAGEMENT_NAME" \
             --output evidencias/defectdojo/defectdojo_consolidated.json
