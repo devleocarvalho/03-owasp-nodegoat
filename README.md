@@ -37,5 +37,19 @@ O repositório do **NodeGoat** introduz um modelo inovador de **3 Quality Gates*
 2. Configure `DEFECTDOJO_URL` e `DEFECTDOJO_API_KEY` em **GitHub Secrets**.
 3. Faça `git push` para `main` (o staging sobe automaticamente NodeGoat + MongoDB 4.4 via Docker Compose e roda o OWASP ZAP na porta `4000`).
 
+## Resultados
+
+| Execução | Run | Ativas no DefectDojo | Críticas | Altas | Gate C |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| `main` (baseline) | `46277738366` | 162 | 12 | 62 | Bloqueado, Scorecard 0 (F) |
+| `fix/remediation` (K8s + triaje) | `46280065005` | 145 | 12 | 55 | Bloqueado |
+| `fix/remediation` (+ lockfile SCA) | `46280673581` | 34 | 0 | 4 | Bloqueado, Scorecard 0 (F) |
+
+O Gate C continua bloqueando: o que resta são falhas no código da aplicação (`eval`, cookie de sessão, redirecionamento aberto) e alertas do ZAP. O NodeGoat é o upstream da OWASP e não foi alterado.
+
+- Relatório técnico: [`Informe_Tecnico_PAI4_NodeGoat.pdf`](./Informe_Tecnico_PAI4_NodeGoat.pdf)
+- SPA autônoma: [`docs/index.html`](./docs/index.html)
+- Evidências: [`evidencias/`](./evidencias/)
+
 ## Estudo e Defesa
 Consulte [`PERGUNTAS_E_RESPOSTAS.md`](./PERGUNTAS_E_RESPOSTAS.md) para perguntas específicas sobre o NodeGoat.
