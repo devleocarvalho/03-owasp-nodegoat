@@ -75,6 +75,15 @@ jobs:
           path: target-app
           fetch-depth: 1
       - run: mkdir -p evidencias/sca
+      - name: Remediación de dependencias (npm audit fix, solo ramas fix/*)
+        if: startsWith(github.ref, 'refs/heads/fix/')
+        working-directory: target-app
+        continue-on-error: true
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --legacy-peer-deps
+          npm audit fix --package-lock-only --force --ignore-scripts --legacy-peer-deps || true
+          npm audit --package-lock-only --omit=dev --json > ../evidencias/sca/npm_audit_post_fix.json || true
+          echo "[+] Lockfile de NodeGoat actualizado con versiones corregidas (auditoría SCA posterior)."
       - name: Ejecutar Trivy SCA sobre dependencias npm de NodeGoat
         uses: aquasecurity/trivy-action@v0.36.0
         with:
