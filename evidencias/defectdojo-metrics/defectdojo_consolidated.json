@@ -1,0 +1,47 @@
+{
+  "source": "defectdojo_api_v2",
+  "defectdojo_url": "https://ideal-space-waffle-v6rvjwq96g5wfxv9-8080.app.github.dev",
+  "product": {
+    "id": 2,
+    "name": "OWASP NodeGoat"
+  },
+  "engagement": {
+    "id": 2,
+    "name": "DevSecOps CI/CD Pipeline"
+  },
+  "exported_at": "2026-11-29T15:30:59Z",
+  "summary": {
+    "total_findings": 164,
+    "by_severity_total": {
+      "Critical": 12,
+      "High": 62,
+      "Medium": 46,
+      "Low": 32,
+      "Info": 12
+    },
+    "by_severity_active": {
+      "Critical": 12,
+      "High": 62,
+      "Medium": 45,
+      "Low": 31,
+      "Info": 12
+    },
+    "false_positives": 2,
+    "mitigated": 0,
+    "duplicates": 0,
+    "sla_policy_days": {
+      "Critical": 7,
+      "High": 30,
+      "Medium": 90,
+      "Low": 180,
+      "Info": 365
+    },
+    "sla_metrics": {
+      "on_time": 162,
+      "warning": 0,
+      "breached": 0,
+      "overdue_findings": []
+    }
+  },
+  "findings_count": 164
+}
